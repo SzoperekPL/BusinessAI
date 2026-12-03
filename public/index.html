@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- MENU BOCZNE -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">B</div>
+            <div>
+                <h2>Business <span>AI</span></h2>
+                <p>Twój inteligentny asystent biznesowy</p>
+            </div>
+        </div>
+
+        <nav class="navigation">
+            <button class="nav-button active" data-page="chat">💬 Czat</button>
+            <button class="nav-button" data-page="faq">❔ FAQ</button>
+            <button class="nav-button" data-page="history">◷ Historia</button>
+            <button class="nav-button" data-page="help">◉ Pomoc</button>
+            <button class="nav-button" data-page="settings">⚙ Ustawienia</button>
+        </nav>
+
+        <div class="pro-card">
+            <div class="crown">♛</div>
+            <h3>Business AI <span>Pro</span></h3>
+            <p>Rozwijaj obsługę klienta swojej firmy.</p>
+            <button id="proButton">Dowiedz się więcej →</button>
+        </div>
+
+        <div class="online-status">
+            <span class="green-dot"></span>
+            Online
+            <span class="version">v1.0.0</span>
+        </div>
+
+    </aside>
+
+    <!-- GŁÓWNA CZĘŚĆ -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <input id="faqSearch" type="search" placeholder="Szukaj w FAQ...">
+
+            <div class="profile">
+                <span class="green-dot"></span>
+                Online
+                <div class="avatar">BA</div>
+            </div>
+        </header>
+
+        <div class="dashboard">
+
+            <!-- CZAT -->
+            <section class="chat-section">
+
+                <div class="hero">
+                    <div>
+                        <h1>Business AI</h1>
+                        <p>Inteligentne wsparcie dla Twojego biznesu</p>
+
+                        <div class="hero-features">
+                            <span>⚡ Szybkie odpowiedzi</span>
+                            <span>◆ Bezpieczne dane</span>
+                            <span>▥ Większa produktywność</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="chat" class="chat-messages">
+                    <div class="message bot">
+                        Witaj! Jestem Business AI. W czym mogę Ci dzisiaj pomóc?
+                    </div>
+                </div>
+
+                <form id="chatForm" class="chat-form">
+
+                    <input
+                        id="question"
+                        type="text"
+                        placeholder="Napisz swoje pytanie..."
+                        autocomplete="off"
+                    >
+
+                    <button type="submit" id="sendButton">
+                        Wyślij
+                    </button>
+
+                </form>
+
+                <div class="quick-actions">
+                    <button data-question="Jak mogę sprawdzić status zamówienia?">
+                        ⚡ Zamówienia
+                    </button>
+                    <button data-question="Jak wygląda procedura zwrotu?">
+                        ▥ Zwroty
+                    </button>
+                    <button data-question="Jakie są dostępne metody płatności?">
+                        💳 Płatności
+                    </button>
+                    <button data-question="Jak skontaktować się z obsługą?">
+                        ✉ Kontakt
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- PANEL INFORMACYJNY -->
+            <aside class="right-panel">
+
+                <section class="panel-card">
+                    <h3>⭐ Najczęściej zadawane pytania</h3>
+
+                    <div id="popularQuestions">
+                        <button data-question="Jak sprawdzić status zamówienia?">
+                            Jak sprawdzić status zamówienia? →
+                        </button>
+
+                        <button data-question="Jakie są godziny pracy?">
+                            Jakie są godziny pracy? →
+                        </button>
+
+                        <button data-question="Jak zrobić zwrot?">
+                            Jak zrobić zwrot? →
+                        </button>
+
+                        <button data-question="Jakie są metody płatności?">
+                            Jakie są metody płatności? →
+                        </button>
+
+                        <button data-question="Jak skontaktować się z obsługą?">
+                            Jak skontaktować się z obsługą? →
+                        </button>
+                    </div>
+                </section>
+
+                <section class="panel-card">
+                    <h3>⚡ Szybkie akcje</h3>
+
+                    <div class="action-grid">
+                        <button data-page="faq">FAQ</button>
+                        <button data-page="help">Pomoc</button>
+                        <button data-page="history">Historia</button>
+                        <button data-page="settings">Ustawienia</button>
+                    </div>
+                </section>
+
+                <section class="panel-card status-card">
+                    <h3>● Status aplikacji</h3>
+                    <p><span class="green-dot"></span> Aplikacja uruchomiona</p>
+                    <small>Wersja demonstracyjna</small>
+                </section>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

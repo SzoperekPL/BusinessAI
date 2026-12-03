@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business AI</title>
+
+    <style>
+        body {
+            background: #0b1120;
+            color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 30px;
+        }  
+
+       .app { 
+           max-width: 650px;
+           margin: 40px auto;
+           background: #172033;
+           border: 1px solid #29364d;
+           border-radius: 18px;
+           overflow: hidden;
+       }
+     
+       header { 
+           padding: 20px;
+           border-bottom: 1px solid #29364d;
+       }
+
+       header h1 {
+           margin: 0;
+           color: #60a5fa;
+       }
+       
+       header p {
+           color: #94a3b8;
+       }
+        
+      #chat {
+         height: 350px;
+         overflow-y: auto;
+         padding: 20px;
+      }
+
+      .message {
+    padding: 12px;
+    border-radius: 12px;
+    margin: 10px;
+    max-width: 80%
+}
+     
+      .bot { 
+          background: #26344b;
+      }
+
+      .user { 
+         background:#2563eb;
+         margin-left: auto;
+      }
+
+      form {
+          display: flex;
+          gap: 10px;
+          padding: 15px;
+          border-top: 1px solid #29364d;
+      }
+      
+      input {
+        flex: 1;
+        min-width: 0;
+        padding: 13px;
+        border-radius: 9px;
+        border: 1px solid #34445e;
+        background: #0f172a;
+        color: white;
+      }
+
+      button {
+          padding: 13px 18px;
+          border: none;
+          border-radius: 9px;
+          background: #2563eb;
+          color: white;
+          cursor: pointer;
+      }
+
+      button:hover { 
+          background: #1d4ed8;
+     } .typing {
+    display: flex;
+    gap: 5px;
+    padding: 12px;
+}
+
+.typing span {
+    width: 8px;
+    height: 8px;
+    background: #93c5fd;
+    border-radius: 50%;
+    animation: bounce 1s infinite;
+}
+
+.typing span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+    0%, 60%, 100% {
+        transform: translateY(0);
+    }
+
+    30% {
+        transform: translateY(-7px);
+    }
+}
+
+  </style>
+</head>
+
+<body>       
+
+    <div class="app">      
+
+        <header>
+            <h1>Business AI</h1>
+            <p>Inteligentny asystent obsługi klienta</p>
+        </header>
+
+        <div id="chat">
+    <div class="message bot">
+        Cześć! W czym mogę Ci pomóc?
+    </div>
+</div>
+
+<form id="chatForm">
+    <input
+        id="question"
+        type="text"
+        placeholder="Napisz wiadomość..."
+    >
+
+    <button type="submit">Wyślij</button>
+</form>
+
+     </div>
+       
+     <script>
+         const chat = document.getElementById("chat");
+     
+         const input = document.getElementById("question");
+         const form = document.getElementById("chatForm");
+         console.log(chat, input, form);
+
+         function addMessage(text, type) {
+             const message = document.createElement("div");
+
+             message.className = "message " + type;
+             message.textContent = text;
+
+             chat.appendChild(message);
+             chat.scrollTop = chat.scrollHeight;
+         }
+    
+async function answer(question) {
+    if (!question.trim()) return;
+
+    // Dodajemy wiadomość użytkownika
+    addMessage(question, "user");
+    input.value = "";
+
+    // Tworzymy animację trzech kropek
+    const typing = document.createElement("div");
+
+    typing.className = "message bot typing";
+    typing.innerHTML = "<span></span><span></span><span></span>";
+
+    chat.appendChild(typing);
+    chat.scrollTop = chat.scrollHeight;
+    await new Promise(resolve => setTimeout(resolve, 3000));
+
+    try {
+        // Wysyłamy pytanie do serwera
+        const response = await fetch("/api/question", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                question: question
+            })
+        });
+
+        // Sprawdzamy odpowiedź serwera
+        if (!response.ok) {
+            throw new Error("Błąd serwera");
+        }
+
+        // Odbieramy odpowiedź
+        const data = await response.json();
+
+        // Usuwamy animację
+        typing.remove();
+
+        // Pokazujemy odpowiedź
+        addMessage(data.answer, "bot");
+
+    } catch (error) {
+        // Usuwamy animację w razie błędu
+        typing.remove();
+
+        addMessage(
+            "Nie udało się połączyć z serwerem.",
+            "bot"
+        );
+    }
+}
+
+
+        form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    
+
+    answer(input.value);
+});
+    </script>
+
+</body>
+</html>
+              
+
+          
